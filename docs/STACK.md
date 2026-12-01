@@ -35,6 +35,23 @@ them as measured facts.
 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | not a goal; less code | "ladder" of minimal implementation | plugin with hooks: Claude Code, Codex, Copilot CLI, OpenCode, Gemini CLI, Cursor; rules only: any environment reading `AGENTS.md` |
 | TokenEconomizer | [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer/tree/main/plugin) | depends on the mechanism | plugin: loop guard, tool pruning proposals, micro-skills | Claude Code and Codex plugins share `~/.tokeneconomizer/config.json` |
 
+### 2.1. Local tool-result compression with Caveman trim-2
+
+[trim-2](https://github.com/JuliusBrussee/caveman/blob/v5.1.0/docs/technical/trim-2.md) is a
+small tree model embedded in the Caveman 5.1.0 binaries. It selects lines locally for a query
+and returns a recovery handle for the exact original. The proxy and Code Mode MCP expose it.
+The stack uses the Caveman plugin for answer style. Trim-2 can be evaluated separately from
+normal agent launches.
+
+For a local trial, use the [bin-v5.1.0](https://github.com/JuliusBrussee/caveman/releases/tag/bin-v5.1.0)
+`caveman-mcp` binary for your platform, check its SHA-256, set a separate `CAVEMAN_HOME`, and run
+`caveman-mcp codemode --config <empty-mcp-config.json> --no-builtins`. The config contains
+`{"mcpServers":{}}` to avoid server auto-discovery. In `codemode_execute`, call
+`caveman.trim(text, query, "balanced")` on a synthetic log and verify exact recovery with
+`caveman_retrieve`. The recovery store keeps originals on disk. Before enabling compression for
+normal sessions, compare it with RTK and native limits on task accuracy, recovery calls, latency
+and total task tokens.
+
 ## 3. Per-agent wiring
 
 | Tool | Claude Code | Codex CLI | OpenCode |
@@ -195,6 +212,6 @@ Snapshot of 2026-11-03, Linux (WSL2).
 The real version of a shared tool is what its binary reports, not what a document says.
 
 Codex was additionally checked on 2026-11-14 with CLI 0.169.0, RTK 1.2.0 and CBM 0.12.1.
-The Codex pin is now RTK 1.2.0; the table above records the earlier snapshot.
+The current Codex pin is RTK 1.3.0; the table above records the earlier snapshot.
 TokenEconomizer is optional: shadow can invoke a model judge, and installation preserves
 the Codex plugin state. Inspect host-specific overhead before enabling it.

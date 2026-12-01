@@ -38,9 +38,9 @@ CBM_UPDATER_START = "# >>> codebase-memory-mcp SessionStart >>>"
 CBM_UPDATER_END = "# <<< codebase-memory-mcp SessionStart <<<"
 BINARY_SPECS = {
     "rtk": {
-        "version": (1, 2, 0),
-        "url": "https://github.com/rtk-ai/rtk/releases/download/v1.2.0/rtk-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "8a64af588cabed12eca467d407e3d63c05b3a9b7afc308c2dda75489f7270dfb",
+        "version": (1, 3, 0),
+        "url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "67e765b9ae43580042d89fbbacc9d61946cd8d867582a277670cc3824897e80a",
     },
     "codebase-memory-mcp": {
         "version": (0, 12, 1),

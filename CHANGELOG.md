@@ -1,12 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.3.1 - 2026-12-01
 
 - Document the upstream contribution checklist and require user authorization before publication.
 - Claude Code: `hooks/cbm-session-reminder.sh`, the second script `/stack on cbm` registers; it was
   produced only by the forbidden CBM installer.
 - Claude Code: `toggle.py on` defers CBM and context-mode hook entries whose scripts are unavailable
   or lack execute permission. Run `on` again after fixing the scripts.
+
+- Pin RTK 1.3.0 with a verified executable SHA-256 and verify the Codex hook rewrite.
+- Document an isolated, reversible evaluation of Caveman trim-2 5.1.0.
 
 ## 0.3.0 - 2026-11-14
 

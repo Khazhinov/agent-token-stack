@@ -35,6 +35,24 @@ Ponytail не является инструментом экономии ток�
 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | не цель; меньше кода | «лестница» минимальной реализации | плагин с hooks: Claude Code, Codex, Copilot CLI, OpenCode, Gemini CLI, Cursor; только правила - любая среда с `AGENTS.md` |
 | TokenEconomizer | [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer/tree/main/plugin) | зависит от механизма | плагин: защита от зацикливания, предложения по отключению инструментов, микроскиллы | плагины Claude Code и Codex используют общий `~/.tokeneconomizer/config.json` |
 
+### 2.1. Локальное сжатие результатов Caveman trim-2
+
+[trim-2](https://github.com/JuliusBrussee/caveman/blob/v5.1.0/docs/technical/trim-2.md) -
+небольшая модель на деревьях решений, встроенная в бинарники Caveman 5.1.0. Она локально
+отбирает строки по запросу, а исходный результат можно вернуть через `caveman_retrieve`.
+Модель доступна в прокси и Code Mode MCP. В стеке плагин Caveman используется для стиля ответов.
+Trim-2 можно испытать отдельно от основного запуска агента.
+
+Для локальной пробы возьмите `caveman-mcp` для своей платформы из
+[bin-v5.1.0](https://github.com/JuliusBrussee/caveman/releases/tag/bin-v5.1.0), сверьте SHA-256,
+задайте отдельный `CAVEMAN_HOME` и запустите
+`caveman-mcp codemode --config <empty-mcp-config.json> --no-builtins`.
+Файл конфигурации содержит `{"mcpServers":{}}`, чтобы обойти автообнаружение серверов. В
+`codemode_execute` вызовите `caveman.trim(text, query, "balanced")` на синтетическом журнале и
+проверьте восстановление исходника. CCR хранит исходные данные на диске. Перед постоянным
+включением сравните задачи с RTK и нативными лимитами по точности, числу восстановлений,
+задержке и токенам за всю задачу.
+
 ## 3. Подключение по средам
 
 | Инструмент | Claude Code | Codex CLI | OpenCode |
@@ -194,6 +212,6 @@ Claude Code: `/stack mode doc|dev`. OpenCode: `/caveman off`, `/ponytail off` н
 Фактическая версия общего инструмента - то, что сообщает его бинарник, а не запись в документе.
 
 Дополнительная проверка Codex 2026-11-14: CLI 0.169.0, RTK 1.2.0 и CBM 0.12.1.
-Pin Codex теперь RTK 1.2.0; таблица выше сохраняет прежний срез.
+Текущий pin Codex: RTK 1.3.0. Таблица выше сохраняет прежний срез.
 TokenEconomizer необязателен: shadow может вызывать модель-судью, установка сохраняет
 состояние плагина Codex. Перед включением проверить overhead конкретного агента.

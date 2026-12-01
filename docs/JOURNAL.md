@@ -127,3 +127,10 @@ can still call a model judge; measure ledger overhead and interventions before e
 
 The audit also fixed plugin toggles consuming table-separating newlines and read-deny synchronization
 dropping older Codex-only denies. Skill backups are moved outside discovery without deleting them.
+
+## 2026-12-01 - RTK and an isolated Caveman trial
+
+Verify the RTK 1.3.0 release archive and its `rg --files` hook rewrite. CBM 0.12.1 is current.
+Caveman trim-2 in `balanced` cut a 240-line synthetic log from 11,512 to 3,293 UTF-8 bytes,
+kept all three seeded errors, and returned a recovery handle that reproduced the source byte for
+byte. A single synthetic log measures neither task quality nor provider token usage.

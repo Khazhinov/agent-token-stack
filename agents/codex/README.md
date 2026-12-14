@@ -90,3 +90,17 @@ python3 agents/codex/skills/token-stack/scripts/manage.py doctor
 Change the version, URL and SHA-256 in `BINARY_SPECS` of `manage.py` from the official release,
 run `manage.py install` and `doctor`, then `/stack normalize` in Claude Code, and restart the MCP
 clients. CBM 0.12.1 rebuilds each old index once on the next indexing; do not delete the shared cache.
+
+## Verbatim checks and Herdr
+
+The automatic RTK hook skips Git patches, Git object reads, short or porcelain status,
+JSON and NUL flags, wc, hc and compound shell commands. Regular search output may
+still be a sample. Use `command rg -n pattern path` when every hit matters.
+Use `rtk git diff` explicitly for an overview. The native tool output limit still
+applies. Read large results in bounded ranges.
+
+The opt-in launcher accepts an existing `--no-daemon` from a Herdr worker. Arguments
+after `--` are passed through as data. If a CLI update replaces the configured
+launcher, `doctor` reports the PATH mismatch. Run the installer again only if you
+still want automatic folder trust. The optional `persistent` effort requires a model
+and CLI that support it.

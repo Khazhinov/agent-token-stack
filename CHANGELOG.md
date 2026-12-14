@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.2 - 2026-12-15
+
+- Codex preserves exact Git checks, structured output flags and compound commands.
+  Prefix a search with `command` to skip the RTK preview.
+- Accept Herdr's explicit `--no-daemon` in the optional launcher and detect launcher drift.
+- Support explicit `persistent` effort in local preferences on compatible installations.
+
 ## 0.3.1 - 2026-12-01
 
 - Document the upstream contribution checklist and require user authorization before publication.

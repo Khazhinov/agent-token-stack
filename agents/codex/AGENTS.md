@@ -12,7 +12,7 @@ Write compactly and start with the result. Do not shorten code, commands, paths,
 
 When exploring a codebase, start with `codebase-memory` (`index_status`, then `search_graph`, `get_architecture` or `trace_path`) if the MCP server is available and the project is indexed. Confirm exact details with `rg` and minimal file ranges. Without MCP use `codebase-memory-mcp cli <tool> '<json>'`; a missing index must not stop the task.
 
-Prefer RTK for noisy commands (`rtk git`, `rtk test`, `rtk pytest`, `rtk read`, `rtk grep`, `rtk log`, `rtk json`). Do not use RTK where the full verbatim output is needed. The global hook usually rewrites suitable Bash commands automatically.
+Prefer RTK for noisy commands (`rtk git`, `rtk test`, `rtk pytest`, `rtk read`, `rtk grep`, `rtk log`, `rtk json`). Do not use RTK where the full verbatim output is needed. The hook can shorten ordinary search results. Use `command rg` for exhaustive searches, plain `git diff` and `git show` for exact reviews, and `tail -n 1` for report markers. Native output limits still apply, so page long results.
 
 Do not load large references up front. Keep `AGENTS.md` files short, put narrow rules into the nearest nested `AGENTS.md` and repeatable conditional processes into skills. Near the context limit use native compaction; before `/compact` record open decisions, verified facts and changed files.
 

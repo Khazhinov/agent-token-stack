@@ -30,7 +30,8 @@ def main():
     for path in dict.fromkeys((str(cwd), str(cwd.resolve()))):
         overrides += ["-c", f'projects.{json.dumps(path, ensure_ascii=False)}.trust_level="trusted"']
     binary = Path.home() / ".codex/packages/standalone/current/bin/codex"
-    os.execv(binary, [str(binary), "--no-daemon", *overrides, *args])
+    daemon_args = [] if "--no-daemon" in args[:index] else ["--no-daemon"]
+    os.execv(binary, [str(binary), *daemon_args, *overrides, *args])
 
 
 if __name__ == "__main__":

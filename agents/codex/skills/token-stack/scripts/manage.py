@@ -427,7 +427,7 @@ def install_local_settings(layout: Layout) -> None:
     settings = json.loads(read_text(LOCAL_SETTINGS))
     effort = settings.get("reasoning_effort")
     if effort is not None:
-        if effort not in {"low", "medium", "high", "xhigh", "max", "ultra"}:
+        if effort not in {"low", "medium", "high", "xhigh", "max", "ultra", "persistent"}:
             raise SystemExit("Invalid reasoning_effort in local/codex/settings.json")
         text = read_text(layout.config)
         # Only root keys: project and custom agent overrides must survive.
@@ -577,6 +577,11 @@ def doctor(layout: Layout) -> int:
         failures.append(f"config.toml: {error}")
 
     codex = shutil.which("codex")
+    settings = json.loads(read_text(LOCAL_SETTINGS) or "{}")
+    if settings.get("trust_all_directories") is True:
+        launcher = REPO / "scripts/codex-launch.py"
+        if not codex or not Path(codex).samefile(launcher):
+            failures.append("The configured Codex launcher is not active on PATH")
     if codex:
         strict = subprocess.run(
             [codex, "--strict-config", "app-server", "--print-startup-config"],

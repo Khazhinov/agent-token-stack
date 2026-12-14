@@ -164,6 +164,25 @@ class TokenStackTest(unittest.TestCase):
         self.assertIn("DOCTOR: OK", result.stdout)
         self.assertIn("rtk rg --files", result.stdout)
 
+    def test_exact_commands_skip_rtk(self):
+        stub = self.home / "rtk"
+        stub.write_text('#!/bin/sh\ntouch "$HOME/called"\n')
+        stub.chmod(0o755)
+        for cmd in ("git status --porcelain=v2", "git -C repo status -sb", "git status --short",
+                    "git diff --cached", "git show HEAD:report.md", "git ls-files -z",
+                    "rg --json test", "wc -l report.md", "command rg complete",
+                    "hc exec -- git diff", "rg search | sort", "git log; git status",
+                    "git diff > patch", "cat <<EOF\nDONE\nEOF", "rg 'broken"):
+            with self.subTest(cmd=cmd):
+                result = subprocess.run(
+                    [sys.executable, str(MANAGE.with_name("rtk-codex-hook.py"))],
+                    input=json.dumps({"tool_input": {"command": cmd}}),
+                    env={**os.environ, "HOME": str(self.home), "PATH": f"{self.home}:{os.environ['PATH']}"},
+                    capture_output=True, text=True, check=True,
+                )
+                self.assertEqual(result.stdout, "")
+                self.assertFalse((self.home / "called").exists())
+
     def test_skill_backup_is_preserved_outside_discovery(self):
         old = self.home / ".agents/skills/token-stack.pre-agent-token-stack"
         old.mkdir(parents=True)
@@ -231,6 +250,46 @@ class TokenStackTest(unittest.TestCase):
         self.assertEqual(trust[str(cwd)]["trust_level"], "trusted")
         self.assertIn(f'projects.{json.dumps(str(cwd), ensure_ascii=False)}.trust_level="trusted"', args)
         self.assertEqual(args[-5:], ["-C", str(cwd), "--config", 'model_reasoning_effort="high"', "prompt"])
+
+    def test_explicit_persistent_effort_and_launcher_drift(self):
+        local = self.home / "no-local/codex"
+        local.mkdir(parents=True)
+        (local / "settings.json").write_text(json.dumps({
+            "trust_all_directories": True, "reasoning_effort": "persistent",
+        }))
+        binary = self.home / ".codex/packages/standalone/current/bin/codex"
+        binary.parent.mkdir(parents=True)
+        binary.write_text("#!/bin/sh\nexit 0\n")
+        binary.chmod(0o755)
+        self.run_manage("install")
+        config = tomllib.loads((self.home / ".codex/config.toml").read_text())
+        self.assertEqual(config["model_reasoning_effort"], "persistent")
+        with patch.dict(os.environ, HOME=str(self.home),
+                        PATH=f"{self.home}/.local/bin:{os.environ['PATH']}"):
+            self.run_manage("doctor")
+            launcher = self.home / ".local/bin/codex"
+            launcher.unlink()
+            launcher.symlink_to(binary)
+            with self.assertRaises(subprocess.CalledProcessError) as error:
+                self.run_manage("doctor")
+            self.assertIn("launcher is not active", error.exception.stdout)
+
+    def test_launcher_accepts_explicit_no_daemon(self):
+        binary = self.home / ".codex/packages/standalone/current/bin/codex"
+        binary.parent.mkdir(parents=True)
+        binary.write_text('#!/usr/bin/env python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
+        binary.chmod(0o755)
+        for supplied in (["--no-daemon", "-m", "example-model"], ["--", "--no-daemon"]):
+            with self.subTest(supplied=supplied):
+                result = subprocess.run(
+                    [sys.executable, str(REPO / "scripts/codex-launch.py"), *supplied],
+                    capture_output=True, text=True, check=True,
+                    env={**os.environ, "HOME": str(self.home)},
+                )
+                args = json.loads(result.stdout)
+                options = args[:args.index("--")] if "--" in args else args
+                self.assertEqual(options.count("--no-daemon"), 1)
+                self.assertEqual(args[-len(supplied):], supplied)
 
     def test_install_preserves_tables_inserted_inside_cbm_markers(self):
         self.run_manage("install")

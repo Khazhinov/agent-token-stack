@@ -42,3 +42,10 @@ the old `auto_review.extra_policy`. Reinstall the managed configuration.
 TokenEconomizer `shadow=true` does not guarantee zero model calls. Inspect `kind=overhead` records
 in its host-specific ledger and compare interventions. Fallback-weighted `effective_tokens` are
 estimates, not raw tokens or the subscription meter.
+
+## A worker exits on startup or a check misses lines
+
+Run `codex --no-daemon --version` and `manage.py doctor` from the worker's environment.
+Repeated no-daemon options cause a CLI argument error. Update the opt-in launcher
+and check PATH. Compare a search with `command rg` before concluding a match is absent.
+Check a report marker directly with `tail -n 1`. A compressed preview can omit it.

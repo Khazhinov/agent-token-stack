@@ -134,3 +134,12 @@ Verify the RTK 1.3.0 release archive and its `rg --files` hook rewrite. CBM 0.12
 Caveman trim-2 in `balanced` cut a 240-line synthetic log from 11,512 to 3,293 UTF-8 bytes,
 kept all three seeded errors, and returned a recovery handle that reproduced the source byte for
 byte. A single synthetic log measures neither task quality nor provider token usage.
+
+## 2026-12-15 - Codex output fidelity and worker startup
+
+A synthetic Git fixture exposed missing leading whitespace in porcelain status
+and a missing final DONE line in a large file read with git show. Hook replay
+with RTK 1.2 and 1.3 reproduced both failures. Exact commands now keep the raw
+output. Tests cover both the bypass and the ordinary rg rewrite. The launcher
+also handles an explicit no-daemon option from a worker. Tests use a temporary
+home to check argument forwarding and detect a replaced launcher.

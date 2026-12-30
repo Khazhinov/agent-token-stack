@@ -2,7 +2,7 @@
 
 ## RTK
 
-Binary shared with Claude: `~/.local/bin/rtk`, pinned at 1.3.0. Codex PreToolUse calls `scripts/rtk-codex-hook.py` through the compatible `hook claude` handler, and the adapter adds the `permissionDecision: allow` field Codex requires. The hook command uses the stable skill link `~/.agents/skills/token-stack`, not the repository path: Codex trusts a hook by its command hash, and a repository move must not trigger a new review. Any other change of the command still asks once to trust the new hash. RTK is experimental: shorter tool output is not the same as fewer tokens or a cheaper finished task; judge it only by an A/B run on your own work.
+Binary shared with Claude: `~/.local/bin/rtk`, pinned at 1.4.0. Codex PreToolUse calls `scripts/rtk-codex-hook.py` through the compatible `hook claude` handler, and the adapter adds the `permissionDecision: allow` field Codex requires. The hook command uses the stable skill link `~/.agents/skills/token-stack`, not the repository path: Codex trusts a hook by its command hash, and a repository move must not trigger a new review. Any other change of the command still asks once to trust the new hash. RTK is experimental: shorter tool output is not the same as fewer tokens or a cheaper finished task; judge it only by an A/B run on your own work.
 
 The adapter skips compound commands, Git patches, object reads and structured status. Use `command rg` for exhaustive matches or `rtk git diff` for a deliberate preview.
 
@@ -14,7 +14,7 @@ If the binary is missing or older than the pin, `manage.py install` downloads th
 
 Shared binary and cache: `~/.local/bin/codebase-memory-mcp` and `~/.cache/codebase-memory-mcp`. Codex registers one global MCP server `codebase-memory` with an allow-list of eight tools. Start with `index_status`; index a new code project only when needed.
 
-Fallback without the MCP schema: `codebase-memory-mcp cli <tool> '<json>'`. Version 0.12.1 rebuilds each old index once on the next indexing; do not delete the shared cache and do not rebuild every project without need. The CBM updater may add a second `codebase-memory-mcp` server, a SessionStart hook and a large block in `AGENTS.md`; a repeated `manage.py install` removes the duplicates and restores the managed file.
+Fallback without the MCP schema: `codebase-memory-mcp cli <tool> '<json>'`. The Codex installer pins 0.13.0. Version 0.12.1 rebuilds each old index once on the next indexing; do not delete the shared cache and do not rebuild every project without need. The CBM updater may add a second `codebase-memory-mcp` server, a SessionStart hook and a large block in `AGENTS.md`; a repeated `manage.py install` removes the duplicates and restores the managed file.
 
 ## Native
 
@@ -40,7 +40,7 @@ The full Ponytail plugin is not needed on purpose: its SessionStart and UserProm
 
 ## Headroom and Claude-only tools
 
-Do not route Codex through Headroom: it is a proxy/provider and changes the authorization path. Claude `context-mode`, Caveman and `caveman-shrink` are not carried over either: native compaction, limits, compact CBM 0.12.1 output, RTK and the global rules cover part of their role. Add a second filter only after measuring it on identical tasks.
+Do not route Codex through Headroom: it is a proxy/provider and changes the authorization path. Claude `context-mode`, Caveman and `caveman-shrink` are not carried over either: native compaction, limits, compact CBM output, RTK and the global rules cover part of their role. Add a second filter only after measuring it on identical tasks.
 
 ## Configuration compatibility
 

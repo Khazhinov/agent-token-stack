@@ -212,6 +212,6 @@ Snapshot of 2026-11-03, Linux (WSL2).
 The real version of a shared tool is what its binary reports, not what a document says.
 
 Codex was additionally checked on 2026-11-14 with CLI 0.169.0, RTK 1.2.0 and CBM 0.12.1.
-The current Codex pin is RTK 1.3.0; the table above records the earlier snapshot.
+The Codex installer now pins RTK 1.4.0 and CBM 0.13.0. The table above records the earlier snapshot.
 TokenEconomizer is optional: shadow can invoke a model judge, and installation preserves
 the Codex plugin state. Inspect host-specific overhead before enabling it.

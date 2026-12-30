@@ -38,14 +38,14 @@ CBM_UPDATER_START = "# >>> codebase-memory-mcp SessionStart >>>"
 CBM_UPDATER_END = "# <<< codebase-memory-mcp SessionStart <<<"
 BINARY_SPECS = {
     "rtk": {
-        "version": (1, 3, 0),
-        "url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "67e765b9ae43580042d89fbbacc9d61946cd8d867582a277670cc3824897e80a",
+        "version": (1, 4, 0),
+        "url": "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "4ee73ed576a0c1a5202d939aad45f80d03e2549f42a5151cbc3f68fd726ecb14",
     },
     "codebase-memory-mcp": {
-        "version": (0, 12, 1),
-        "url": "https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.12.1/codebase-memory-mcp-linux-amd64-portable.tar.gz",
-        "sha256": "77745491f0a9c346d6da23eed4d92b5feaa31a27a883c9faa4fa9f47c8183705",
+        "version": (0, 13, 0),
+        "url": "https://github.com/DeusData/codebase-memory-mcp/releases/download/v0.13.0/codebase-memory-mcp-linux-amd64-portable.tar.gz",
+        "sha256": "5de0b8c9dcf511fe1960c5f42f1b06f3bb9426a3a1beb5e7b3c7bb12567b090e",
     },
 }
 

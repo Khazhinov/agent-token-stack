@@ -143,3 +143,7 @@ with RTK 1.2 and 1.3 reproduced both failures. Exact commands now keep the raw
 output. Tests cover both the bypass and the ordinary rg rewrite. The launcher
 also handles an explicit no-daemon option from a worker. Tests use a temporary
 home to check argument forwarding and detect a replaced launcher.
+
+## 2026-12-30
+
+Verified the release archives and executable hashes for RTK 1.4.0 and CBM 0.13.0 on Linux x86-64. Checked the RTK hook rewrite and the exact Git output exceptions. Restart existing clients at a convenient time to pick up the binaries. Leave shared daemons and indexes in place.

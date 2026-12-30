@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 - 2026-12-30
+
+- Pin RTK 1.4.0 and codebase-memory-mcp 0.13.0 for Codex on Linux x86-64 with verified executable hashes. Keep existing switches and shared indexes.
+
 ## 0.3.2 - 2026-12-15
 
 - Codex preserves exact Git checks, structured output flags and compound commands.

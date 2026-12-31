@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 - 2026-12-31
+
+- Pass exact project paths in a TOML value for the opt-in Codex trust launcher. Dots and quotes in checkout names now survive CLI parsing. Keep existing sandbox and approval settings.
+
 ## 0.3.3 - 2026-12-30
 
 - Pin RTK 1.4.0 and codebase-memory-mcp 0.13.0 for Codex on Linux x86-64 with verified executable hashes. Keep existing switches and shared indexes.

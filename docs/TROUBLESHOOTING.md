@@ -49,3 +49,7 @@ Run `codex --no-daemon --version` and `manage.py doctor` from the worker's envir
 Repeated no-daemon options cause a CLI argument error. Update the opt-in launcher
 and check PATH. Compare a search with `command rg` before concluding a match is absent.
 Check a report marker directly with `tail -n 1`. A compressed preview can omit it.
+
+## Codex CLI 0.180.0
+
+If a dotted worktree still asks for project trust with auto-trust enabled, reinstall the updated launcher. Check for older project overrides in the worker command. Remove dotted CLI keys and use the current launcher. Hook approval remains a separate decision.

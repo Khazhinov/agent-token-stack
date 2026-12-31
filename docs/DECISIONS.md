@@ -20,3 +20,4 @@ English | [Русский](DECISIONS.ru.md)
 | S14 | Compact Codex at 160000 tokens; select effort and auto-trust only through explicit local preferences | long history and high reasoning still consume quota; exact cwd trust needs a launcher | count cached input as free; bypass sandbox or action review |
 | S15 | Count TokenEconomizer model judges even in shadow mode | shadow suppresses interventions, not all model calls | assume observation is free |
 | S16 | Preserve exact shell output for machine checks and allow explicit raw searches in Codex | RTK summaries can omit a report marker or change Git status columns | automatically summarize every supported command |
+| S17 | Put exact paths in the projects inline table | Codex splits CLI keys at dots even inside quotes | dotted project keys |

@@ -26,9 +26,10 @@ def main():
 
     # CLI trust matching uses exact paths, not a trusted ancestor or wildcard.
     # Include the resolved spelling for symlinked working directories.
-    overrides = []
-    for path in dict.fromkeys((str(cwd), str(cwd.resolve()))):
-        overrides += ["-c", f'projects.{json.dumps(path, ensure_ascii=False)}.trust_level="trusted"']
+    # Codex splits CLI keys even at quoted dots. Keep paths in the TOML value.
+    paths = dict.fromkeys((str(cwd), str(cwd.resolve())))
+    entries = [json.dumps(path, ensure_ascii=False) + '={trust_level="trusted"}' for path in paths]
+    overrides = ["-c", "projects={" + ", ".join(entries) + "}"]
     binary = Path.home() / ".codex/packages/standalone/current/bin/codex"
     daemon_args = [] if "--no-daemon" in args[:index] else ["--no-daemon"]
     os.execv(binary, [str(binary), *daemon_args, *overrides, *args])

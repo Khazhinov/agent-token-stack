@@ -237,7 +237,7 @@ class TokenStackTest(unittest.TestCase):
         binary.parent.mkdir(parents=True)
         binary.write_text('#!/usr/bin/env python3\nimport json,sys\nprint(json.dumps(sys.argv[1:]))\n')
         binary.chmod(0o755)
-        cwd = self.home / 'space " quote $(unused) 🚀'
+        cwd = self.home / 'space.x " quote $(unused) 🚀'
         cwd.mkdir()
         result = subprocess.run(
             [sys.executable, str(REPO / "scripts/codex-launch.py"), "-C", str(cwd),
@@ -248,7 +248,8 @@ class TokenStackTest(unittest.TestCase):
         self.assertEqual(args[0], "--no-daemon")
         trust = tomllib.loads(args[2])["projects"]
         self.assertEqual(trust[str(cwd)]["trust_level"], "trusted")
-        self.assertIn(f'projects.{json.dumps(str(cwd), ensure_ascii=False)}.trust_level="trusted"', args)
+        self.assertTrue(args[2].startswith("projects={"))
+        self.assertEqual(list(trust), [str(cwd)])
         self.assertEqual(args[-5:], ["-C", str(cwd), "--config", 'model_reasoning_effort="high"', "prompt"])
 
     def test_explicit_persistent_effort_and_launcher_drift(self):

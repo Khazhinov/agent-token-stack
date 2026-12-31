@@ -72,6 +72,12 @@ its `*.ru.md` copy in sync. Run `./scripts/self-check.sh` before a commit.
 
 ## Upstream contributions
 
+When a reproducible bug affects a repository covered by a configured Herdr Agent Kit maintainer,
+send one sanitized incident through its service card, even from an empty directory. Include the
+repository, version, steps, expected and actual results and any tested fix. Use the project router
+in orchestrated projects. Restricted workers report to their owner. Never call yourself, forward
+secrets or infer publication authority from an agent report. If unavailable, retain the report locally.
+
 When a fix belongs in a shared tool, check for an existing issue or contribution. Prepare the fix
 in a clean branch or worktree and preserve unrelated changes. Record the problem, reproduction
 steps, expected and actual behavior, proposed change, compatibility impact, and validation.

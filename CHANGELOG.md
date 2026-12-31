@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 - 2027-01-01
+
+- Route reproducible problems in covered repositories to a configured Agent Kit maintainer from global Codex, Claude Code and OpenCode instructions. Keep publication authority separate from incident reports.
+
 ## 0.3.4 - 2026-12-31
 
 - Pass exact project paths in a TOML value for the opt-in Codex trust launcher. Dots and quotes in checkout names now survive CLI parsing. Keep existing sandbox and approval settings.
